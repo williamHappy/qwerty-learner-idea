@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew wrapper:*)",
+      "Bash(java:*)",
+      "Bash(brew install:*)",
+      "Bash(gradle wrapper:*)",
+      "Bash(chmod:*)",
+      "Bash(curl:*)",
+      "Bash(./gradlew:*)",
+      "Bash(jar:*)",
+      "Bash(gradle build:*)",
+      "Bash(gradle:*)",
+      "Bash(echo:*)",
+      "Bash(export:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
