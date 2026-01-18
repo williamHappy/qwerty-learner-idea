@@ -13,7 +13,9 @@
       "Bash(gradle:*)",
       "Bash(echo:*)",
       "Bash(export:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(tree:*)"
     ]
   }
 }
