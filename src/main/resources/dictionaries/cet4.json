@@ -1,0 +1,41 @@
+{
+  "name": "cet4",
+  "description": "大学英语四级词汇",
+  "words": [
+    {
+      "name": "abandon",
+      "phonetic": "/əˈbændən/",
+      "trans": "v. 遗弃；放弃",
+      "usSpeech": null,
+      "ukSpeech": null
+    },
+    {
+      "name": "ability",
+      "phonetic": "/əˈbɪləti/",
+      "trans": "n. 能力；本领",
+      "usSpeech": null,
+      "ukSpeech": null
+    },
+    {
+      "name": "background",
+      "phonetic": "/ˈbækɡraʊnd/",
+      "trans": "n. 背景",
+      "usSpeech": null,
+      "ukSpeech": null
+    },
+    {
+      "name": "cabbage",
+      "phonetic": "/ˈkæbɪdʒ/",
+      "trans": "n. 卷心菜",
+      "usSpeech": null,
+      "ukSpeech": null
+    },
+    {
+      "name": "daily",
+      "phonetic": "/ˈdeɪli/",
+      "trans": "adj. 每日的；日常的",
+      "usSpeech": null,
+      "ukSpeech": null
+    }
+  ]
+}
