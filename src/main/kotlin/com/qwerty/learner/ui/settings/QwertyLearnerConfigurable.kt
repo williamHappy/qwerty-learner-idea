@@ -18,12 +18,7 @@ class QwertyLearnerConfigurable : Configurable {
 
     override fun isModified(): Boolean {
         val panel = settingsPanel ?: return false
-        val state = preferences.state
-
-        return panel.keySoundCheckBox.isSelected != state.keySound ||
-                panel.wordVisibilityCheckBox.isSelected != state.wordVisibility ||
-                panel.randomModeCheckBox.isSelected != state.randomMode ||
-                panel.chapterCycleCheckBox.isSelected != state.chapterCycle
+        return panel.isModified()
     }
 
     override fun apply() {

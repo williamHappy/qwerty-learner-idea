@@ -1,5 +1,6 @@
 package com.qwerty.learner.manager
 
+import com.qwerty.learner.model.Dictionary
 import com.qwerty.learner.model.Word
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.Assertions.*
@@ -23,12 +24,12 @@ class DictionaryRepositoryTest {
         repository = DictionaryRepository()
         testDictionaryFile = tempDir.resolve("test-dict.json").toFile()
 
-        val testDict = mapOf(
-            "name" to "test",
-            "description" to "Test dictionary",
-            "words" to listOf(
-                mapOf("name" to "hello", "trans" to "你好", "phonetic" to null, "usSpeech" to null, "ukSpeech" to null),
-                mapOf("name" to "world", "trans" to "世界", "phonetic" to null, "usSpeech" to null, "ukSpeech" to null)
+        val testDict = Dictionary(
+            name = "test",
+            description = "Test dictionary",
+            words = listOf(
+                Word(name = "hello", trans = "你好"),
+                Word(name = "world", trans = "世界")
             )
         )
 
@@ -40,9 +41,9 @@ class DictionaryRepositoryTest {
         val result = repository.loadDictionary(testDictionaryFile.absolutePath)
 
         assertNotNull(result)
-        assertEquals("test", result.name)
-        assertEquals(2, result.words.size)
-        assertEquals("hello", result.words[0].name)
+        assertEquals("test", result!!.name)
+        assertEquals(2, result!!.words.size)
+        assertEquals("hello", result!!.words[0].name)
     }
 
     @Test
@@ -58,6 +59,6 @@ class DictionaryRepositoryTest {
         val result = repository.loadBundledDictionary("cet4")
 
         assertNotNull(result)
-        assertEquals("cet4", result.name)
+        assertEquals("cet4", result!!.name)
     }
 }

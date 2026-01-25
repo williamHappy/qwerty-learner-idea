@@ -69,6 +69,16 @@ class SettingsPanel(private val state: com.qwerty.learner.service.UserPreference
         state.highlightWrongDelay = wrongDelayField.text.toIntOrNull() ?: 400
     }
 
+    fun isModified(): Boolean {
+        return keySoundCheckBox.isSelected != state.keySound ||
+                wordVisibilityCheckBox.isSelected != state.wordVisibility ||
+                randomModeCheckBox.isSelected != state.randomMode ||
+                chapterCycleCheckBox.isSelected != state.chapterCycle ||
+                placeholderField.text != state.placeholder ||
+                wrongColorField.text != state.highlightWrongColor ||
+                wrongDelayField.text != state.highlightWrongDelay.toString()
+    }
+
     fun reset() {
         keySoundCheckBox.isSelected = state.keySound
         wordVisibilityCheckBox.isSelected = state.wordVisibility

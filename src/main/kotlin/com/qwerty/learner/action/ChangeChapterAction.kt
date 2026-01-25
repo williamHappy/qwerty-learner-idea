@@ -20,7 +20,6 @@ class ChangeChapterAction : AnAction("Change Chapter") {
         JBPopupFactory.getInstance()
             .createPopupChooserBuilder(chapters)
             .setTitle("Select Chapter")
-            .setSelectedItem("Chapter $currentChapter")
             .setItemChosenCallback { selected ->
                 val chapterNum = selected.removePrefix("Chapter ").toInt()
                 if (wordManager.loadChapter(chapterNum)) {

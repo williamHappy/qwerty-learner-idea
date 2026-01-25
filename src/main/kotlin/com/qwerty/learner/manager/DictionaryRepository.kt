@@ -1,6 +1,7 @@
 package com.qwerty.learner.manager
 
 import com.qwerty.learner.model.Dictionary
+import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 import java.io.File
 

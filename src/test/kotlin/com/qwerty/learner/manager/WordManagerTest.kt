@@ -1,5 +1,6 @@
 package com.qwerty.learner.manager
 
+import com.qwerty.learner.model.Dictionary
 import com.qwerty.learner.model.Word
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.Assertions.*
@@ -17,18 +18,24 @@ class WordManagerTest {
     fun setup() {
         mockRepository = mockk()
         mockProject = mockk()
+        // 配置默认的 mock 返回值，避免在构造函数中调用时出错
+        val defaultDict = Dictionary(name = "cet4", description = "", words = emptyList())
+        every { mockRepository.loadBundledDictionary(any()) } returns defaultDict
+
         wordManager = WordManager(mockProject, mockRepository)
     }
 
     @Test
     fun `should load dictionary on init`() {
-        val mockDict = mockk<com.qwerty.learner.model.Dictionary>()
-        every { mockDict.name } returns "cet4"
-        every { mockDict.words } returns listOf(
-            Word("hello", null, "你好"),
-            Word("world", null, "世界")
+        val testDict = Dictionary(
+            name = "cet4",
+            description = "CET4 dictionary",
+            words = listOf(
+                Word("hello", phonetic = null, trans = "你好"),
+                Word("world", phonetic = null, trans = "世界")
+            )
         )
-        every { mockRepository.loadBundledDictionary("cet4") } returns mockDict
+        every { mockRepository.loadBundledDictionary("cet4") } returns testDict
 
         wordManager.loadDictionary("cet4")
 
@@ -38,11 +45,9 @@ class WordManagerTest {
 
     @Test
     fun `should get chapter words`() {
-        val mockDict = mockk<com.qwerty.learner.model.Dictionary>()
-        val words = (1..25).map { Word("word$it", null, "词$it") }
-        every { mockDict.name } returns "test"
-        every { mockDict.words } returns words
-        every { mockRepository.loadBundledDictionary("test") } returns mockDict
+        val words = (1..25).map { Word("word$it", phonetic = null, trans = "词$it") }
+        val testDict = Dictionary(name = "test", description = "Test dictionary", words = words)
+        every { mockRepository.loadBundledDictionary("test") } returns testDict
 
         wordManager.loadDictionary("test")
         wordManager.setChapterLength(10)
@@ -53,13 +58,15 @@ class WordManagerTest {
 
     @Test
     fun `should get next word`() {
-        val mockDict = mockk<com.qwerty.learner.model.Dictionary>()
-        every { mockDict.name } returns "test"
-        every { mockDict.words } returns listOf(
-            Word("hello", null, "你好"),
-            Word("world", null, "世界")
+        val testDict = Dictionary(
+            name = "test",
+            description = "Test dictionary",
+            words = listOf(
+                Word("hello", phonetic = null, trans = "你好"),
+                Word("world", phonetic = null, trans = "世界")
+            )
         )
-        every { mockRepository.loadBundledDictionary("test") } returns mockDict
+        every { mockRepository.loadBundledDictionary("test") } returns testDict
 
         wordManager.loadDictionary("test")
         val word1 = wordManager.getNextWord()

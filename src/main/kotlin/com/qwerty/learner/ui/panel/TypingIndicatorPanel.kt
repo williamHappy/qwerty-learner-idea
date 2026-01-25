@@ -6,10 +6,11 @@ import com.intellij.openapi.ui.SimpleToolWindowPanel
 import com.intellij.openapi.wm.ToolWindow
 import com.intellij.openapi.wm.ToolWindowFactory
 import com.intellij.ui.components.JBLabel
-import com.intellij.ui.components.JBProgressBar
 import java.awt.BorderLayout
 import java.awt.FlowLayout
+import javax.swing.JComponent
 import javax.swing.JPanel
+import javax.swing.JProgressBar
 
 class TypingIndicatorPanel(
     private val project: Project
@@ -17,7 +18,7 @@ class TypingIndicatorPanel(
 
     private val statusLabel = JBLabel("就绪")
     private val wordLabel = JBLabel("")
-    private val progressBar = JBProgressBar(0, 100)
+    private val progressBar = JProgressBar(0, 100)
 
     init {
         initComponents()

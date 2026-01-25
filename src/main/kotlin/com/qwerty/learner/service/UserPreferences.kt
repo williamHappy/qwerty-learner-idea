@@ -1,16 +1,26 @@
 package com.qwerty.learner.service
 
 import com.intellij.openapi.components.Service
-import com.intellij.openapi.components.SimplePersistentStateComponent
+import com.intellij.openapi.components.PersistentStateComponent
 import com.intellij.openapi.components.State
 import com.intellij.openapi.components.Storage
+import com.intellij.openapi.components.service
+import com.intellij.openapi.project.Project
 
 @State(
     name = "QwertyLearnerSettings",
     storages = [Storage("qwerty-learner.xml")]
 )
-@Service(Service.Level.APPLICATION)
-class UserPreferences : SimplePersistentStateComponent<UserPreferences.State>(State()) {
+@Service(Service.Level.APP)
+class UserPreferences : PersistentStateComponent<UserPreferences.State> {
+
+    private var myState = State()
+
+    override fun getState(): State = myState
+
+    override fun loadState(state: State) {
+        myState = state
+    }
 
     data class State(
         var dictionary: String = "cet4",
@@ -27,4 +37,8 @@ class UserPreferences : SimplePersistentStateComponent<UserPreferences.State>(St
         var wordExerciseTime: Int = 1,
         var readOnlyInterval: Int = 5000
     )
+
+    companion object {
+        fun getInstance(): UserPreferences = service()
+    }
 }

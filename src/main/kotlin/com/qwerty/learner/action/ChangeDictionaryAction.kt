@@ -19,7 +19,6 @@ class ChangeDictionaryAction : AnAction("Change Dictionary") {
         JBPopupFactory.getInstance()
             .createPopupChooserBuilder(dictionaries.map { it.toString() })
             .setTitle("Select Dictionary")
-            .setSelectedItem(current)
             .setItemChosenCallback { selected ->
                 if (wordManager.loadDictionary(selected)) {
                     showNotification(project, "词典已切换", "当前词典: $selected")

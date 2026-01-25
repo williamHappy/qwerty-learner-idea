@@ -5,10 +5,14 @@ import com.qwerty.learner.model.ValidationResult
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.editor.Inlay
+import com.intellij.openapi.editor.InlayModel
+import com.intellij.openapi.editor.markup.TextAttributes
 import com.intellij.openapi.editor.impl.EditorImpl
 import com.intellij.openapi.editor.impl.InlayModelImpl
 import com.intellij.openapi.project.Project
 import java.awt.Font
+import java.awt.Graphics
+import java.awt.Rectangle
 
 class EditorStickyLineProvider(
     private val project: Project,
@@ -42,7 +46,6 @@ class EditorStickyLineProvider(
             val offset = 0
             currentInlay = inlayModel.addInlineElement(
                 offset,
-                true,
                 WordInlayRenderer(displayText, editor)
             )
         }
@@ -87,19 +90,22 @@ class EditorStickyLineProvider(
     private class WordInlayRenderer(
         private val text: String,
         private val editor: Editor
-    ) : com.intellij.openapi.editor.Inlay<WordInlayRenderer> {
+    ) : com.intellij.openapi.editor.EditorCustomElementRenderer {
 
-        override fun getText(): String = text
+        override fun paint(
+            inlay: Inlay<*>,
+            g: Graphics,
+            targetRegion: Rectangle,
+            textAttributes: TextAttributes
+        ) {
+            g.font = editor.component.font
+            g.color = editor.colorsScheme.defaultForeground
+            g.drawString(text, targetRegion.x, targetRegion.y + g.fontMetrics.ascent)
+        }
 
-        override fun getWidth(): Int {
-            val fontMetrics = editor.component.getFontMetrics(editor.font)
+        override fun calcWidthInPixels(inlay: Inlay<*>): Int {
+            val fontMetrics = editor.component.getFontMetrics(editor.component.font)
             return fontMetrics.stringWidth(text)
         }
-
-        override fun getHeight(): Int {
-            return editor.lineHeight
-        }
-
-        override fun getRenderer(): WordInlayRenderer = this
     }
 }

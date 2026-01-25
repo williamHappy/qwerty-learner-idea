@@ -28,11 +28,16 @@ dependencies {
 tasks {
     // 设置 JVM 目标版本
     withType<JavaCompile> {
-        sourceCompatibility = "11"
-        targetCompatibility = "11"
+        sourceCompatibility = "17"
+        targetCompatibility = "17"
     }
     withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
-        kotlinOptions.jvmTarget = "11"
+        kotlinOptions.jvmTarget = "17"
+    }
+
+    // 禁用 instrumentCode 任务，避免版本不兼容问题
+    named("instrumentCode") {
+        enabled = false
     }
 
     // 测试配置
